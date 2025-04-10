@@ -4,17 +4,12 @@ import { LotteryDapp } from "../target/types/lottery_dapp";
 import { assert } from "chai";
 
 describe("lottery-dapp", () => {
-  // Load the environment provider
   const provider = anchor.AnchorProvider.env();
   anchor.setProvider(provider);
-
-  // Load the compiled program
   const program = anchor.workspace.LotteryDapp as Program<LotteryDapp>;
 
-  // Generate a new user keypair
   const user = anchor.web3.Keypair.generate();
 
-  // Declare reusable variables
   let lotteryPda: anchor.web3.PublicKey;
   let ticketPda: anchor.web3.PublicKey;
 
