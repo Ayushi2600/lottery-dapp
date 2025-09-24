@@ -49,7 +49,7 @@ describe("lottery-dapp", () => {
       program.programId
     );
 
-    await program.methods.buyTicket(77)
+    await program.methods.buyTicket(90)
       .accounts({
         lottery: lotteryPda,
         ticket: ticketPda,
@@ -60,7 +60,7 @@ describe("lottery-dapp", () => {
       .rpc();
 
     const ticketAccount = await program.account.ticket.fetch(ticketPda);
-    assert.equal(ticketAccount.lotteryNumber, 77);
+    assert.equal(ticketAccount.lotteryNumber, 90);
     assert.equal(ticketAccount.claimed, false);
   });
 
